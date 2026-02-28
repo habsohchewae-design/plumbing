@@ -1,10 +1,16 @@
 <?php
-    if (isset($_GET['page'])) {
-        $page = $_GET['page'];
-    } else {
-        $page = 'home';
-    }
+session_start();
+include("php/config.php");
+
+if(!isset($_SESSION["email"])){
+  header("location: ./login.php");
+  exit();
+}    $page = (!isset($_GET["page"])) ? 'home' : $_GET["page"] ;
 ?>
+
+
+
+
 <!DOCTYPE html>
 <html lang="th">
 
@@ -20,7 +26,7 @@
     ?>
     <div class="container" style="margin-top:20px;">
         <?php
-            include('pages/'.$page.'/view.php')
+            include('pages/'.$page.'/view.php');
         ?>
     </div>
 

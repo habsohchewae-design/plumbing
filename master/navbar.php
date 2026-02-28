@@ -1,8 +1,9 @@
-<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+<!-- หน้าส่วนประกอบของเว็บ/หน้าแถบของเว็บ -->
+<nav class="navbar navbar-expand-sm navbar-dark navbar-custom"> 
     <div class="container-fluid">
         <a class="navbar-brand" href="javascript:void(0)">
             <!-- โลโก้ -->
-            <img src="image/logo.jpg" height="40px">
+            <img src="image/icon.png" height="50px">
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
             <span class="navbar-toggler-icon"></span>
@@ -16,33 +17,24 @@
                         } else {
                             echo '';
                         }
-                    ?>" href="./">หน้าหลัก</a>
+                    ?>" href="./">หน้าหลัก</a>  
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?php
-                        if($page == 'user'){
+                        if($page == 'work'){
                             echo 'active';
                         } else {
                             echo '';
-                        }
-                    ?>" href="?page=user">ผู้ใช้น้ำ</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link <?php
-                        if($page == 'bill') {
-                            echo 'active';
-                        } else {
-                            echo '';
-                        }
-                    ?>" href="?page=bill">บันทึกการใช้น้ำ</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">รายงาน</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">ผู้ดูแลระบบ</a>
+                            }
+                    ?>"href="?page=work">บันทึกงาน</a>
                 </li>
             </ul>
+            <form class="d-flex" role="search" method="GET" action="index.php" >
+                <input type="hidden" name="page" value="work">
+        <input class="form-control me-2" name="search" type="search" placeholder="ค้นหางาน เช่น ภาษาไทย..." value="<?php echo isset($_GET['search']) ? $_GET['search'] : ''; ?>" aria-label="Search"/>
+        <button class="btn btn-warning" type="submit">Search</button>
+      </form>
+
         </div>
     </div>
-</nav>
+</nav> 
